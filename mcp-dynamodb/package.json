@@ -1,0 +1,26 @@
+{
+  "name": "mcp-dynamodb-server",
+  "version": "1.0.0",
+  "description": "MCP server for AWS DynamoDB operations",
+  "type": "module",
+  "main": "index.js",
+  "bin": {
+    "mcp-dynamodb": "./index.js"
+  },
+  "scripts": {
+    "start": "node index.js"
+  },
+  "keywords": [
+    "mcp",
+    "dynamodb",
+    "aws",
+    "model-context-protocol"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.0.4",
+    "@aws-sdk/client-dynamodb": "^3.705.0",
+    "@aws-sdk/lib-dynamodb": "^3.705.0"
+  }
+}

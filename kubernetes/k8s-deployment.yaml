@@ -1,0 +1,63 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: react-hello-world
+  labels:
+    app: react-hello-world
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: react-hello-world
+  template:
+    metadata:
+      labels:
+        app: react-hello-world
+    spec:
+      containers:
+      - name: react-app
+        image: <your-ecr-repo>/react-hello-world:latest
+        ports:
+        - containerPort: 80
+        resources:
+          requests:
+            memory: "128Mi"
+            cpu: "100m"
+          limits:
+            memory: "256Mi"
+            cpu: "200m"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: react-hello-world-service
+spec:
+  type: ClusterIP
+  selector:
+    app: react-hello-world
+  ports:
+    - protocol: TCP
+      port: 80
+      targetPort: 80
+---
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: react-hello-world-ingress
+  annotations:
+    alb.ingress.kubernetes.io/scheme: internet-facing
+    alb.ingress.kubernetes.io/target-type: ip
+    alb.ingress.kubernetes.io/listen-ports: '[{"HTTP": 80}]'
+    alb.ingress.kubernetes.io/inbound-cidrs: <YOUR_IP_ADDRESS>/32
+spec:
+  ingressClassName: alb
+  rules:
+  - http:
+      paths:
+      - path: /
+        pathType: Prefix
+        backend:
+          service:
+            name: react-hello-world-service
+            port:
+              number: 80
